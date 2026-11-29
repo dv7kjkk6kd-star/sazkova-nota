@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sázková nota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a betting slip to act on this weekend, dense and exact
+   IDEA a printed sázenka from a betting shop: stub with the time, perforated edge, stamped odds
+   PICTURE the slip itself, headed by a diverging value bar chart for the open tab
+   COLOUR white ground, ink #0f1a2a, Czech blue #11457e band, red #d7141a accent, pale #eef3f9 panels; night #0b1220
+   TYPE Barlow Condensed 700 for titles, times and odds + Barlow for text
+   LAYOUT laptop: blue band with title, figures left and value chart right, tabs, one column of slips, rules band; phone: title, figures, chart, tabs, slips */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f1a2a,#e8eef7);--mute:light-dark(#4b5a6c,#9fb0c6);--line:light-dark(#d6deea,#25344d);--panel:light-dark(#eef3f9,#131d30);--blue:light-dark(#11457e,#0d3461);--accent:light-dark(#11457e,#86b4ff);--red:light-dark(#d7141a,#ff6b6f);--win:light-dark(#e3f4ea,#13301f);--lose:light-dark(#fbe6e7,#3a1618);--back:light-dark(#fbf3d9,#33290f);--cash:light-dark(#e4edf9,#14284a);--winink:light-dark(#17703f,#7fd6a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--blue);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.find{font-size:17px;margin:0 0 18px;max-width:34em;color:#dbe7f6}
+.find b{color:#fff}
+.stake{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;font-weight:600}
+.stake input{width:7.5em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.22);border-radius:10px;overflow:hidden}
+.fig1{background:var(--blue);padding:10px 14px}
+.fig1 span{display:block;font-size:14px;color:#cddbee}
+.fig1 b{display:block;font-family:"Barlow Condensed",Arial,sans-serif;font-size:clamp(26px,3vw,32px);line-height:1.1;white-space:nowrap}
+.fig1 small{font-size:14px;color:#cddbee}
+.chart{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:16px 16px 12px}
+.chart h2{font-size:24px;margin:0 0 2px;line-height:1.1}
+.chart p{margin:0 0 12px;font-size:14px;color:#cddbee}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.bar .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk{position:relative;height:16px}
+.trk::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid rgba(255,255,255,.55)}
+.trk i{position:absolute;top:2px;height:12px;border-radius:2px;background:#fff}
+.trk i.neg{background:rgba(255,255,255,.38)}
+.trk i.best{background:#ff5a5f}
+.bar .vl{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:20px;padding-bottom:4px}
+.tabs button{font:600 17px Barlow,Arial,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button span{font-weight:400;opacity:.75;margin-left:6px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.reg{font-size:34px;margin:28px 0 0;line-height:1.05}
+.grp{font-size:24px;margin:22px 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.grp span{font:500 15px Barlow,Arial,sans-serif;color:var(--mute)}
+.tip{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr) 300px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;background:var(--bg)}
+.tip::before,.tip::after{content:"";position:absolute;left:103px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tip::before{top:-10px;clip-path:inset(50% 0 0 0)}
+.tip::after{bottom:-10px;clip-path:inset(0 0 50% 0)}
+.stub{padding:16px 10px 16px 16px;border-right:2px dashed var(--line);border-radius:12px 0 0 12px;display:flex;flex-direction:column;gap:2px}
+.stub .d{font-size:15px;color:var(--mute);white-space:nowrap}
+.stub .h{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700;font-size:34px;line-height:1;white-space:nowrap}
+.badge{margin-top:8px;font-size:13px;font-weight:700;color:var(--red)}
+.s-vyhra .stub{background:var(--win)}.s-prohra .stub{background:var(--lose)}.s-vraceno .stub{background:var(--back)}.s-cashout .stub{background:var(--cash)}
+.main{padding:14px 18px 14px 20px}
+.lg{font-size:14px;color:var(--mute)}
+.tip h3{font-size:26px;line-height:1.1;margin:2px 0 4px}
+.pick{margin:0 0 10px;font-weight:700;font-size:18px;color:var(--accent)}
+.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tx p{margin:0;font-size:15px;line-height:1.5}
+.src{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.nums{background:var(--panel);border-radius:0 12px 12px 0;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;align-content:start}
+.f{display:flex;flex-direction:column;gap:2px}
+.f>span{font-size:13px;color:var(--mute)}
+.f b{font-family:"Barlow Condensed",Arial,sans-serif;font-size:24px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.f small{font-size:13px;color:var(--mute)}
+.f small.warn{color:var(--red);font-weight:600}
+.wide{grid-column:1/-1}
+.pos{color:var(--accent)}.neg{color:var(--mute)}
+input,select{font:500 16px Barlow,Arial,sans-serif;height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.top input{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff}
+[hidden]{display:none!important}
+.rules{background:var(--panel);margin-top:30px}
+.rules h2{font-size:34px;margin:0 0 16px;line-height:1.05}
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}
+.rg h3{font-size:21px;margin:0 0 2px}
+.rg p{margin:0;font-size:15.5px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+@media(max-width:899px){.top .wrap{grid-template-columns:minmax(0,1fr)}.tip{grid-template-columns:96px minmax(0,1fr)}.tip::before,.tip::after{left:87px}.nums{grid-column:1/-1;border-radius:0 0 12px 12px;grid-template-columns:repeat(4,minmax(0,1fr))}.nums .wide{grid-column:span 2}.stub{border-radius:12px 0 0 0}}
+@media(max-width:600px){.tip{grid-template-columns:minmax(0,1fr)}.tip::before,.tip::after{display:none}.stub{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap;border-right:0;border-bottom:2px dashed var(--line);border-radius:12px 12px 0 0;padding:10px 16px}.stub .h{font-size:26px}.badge{margin:0}.main{padding:12px 16px}.tx{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums .wide{grid-column:1/-1}.rg{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.3em}.tip h3{font-size:23px}}
+.tabrow{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;padding-top:20px;padding-bottom:4px}
+@media(max-width:600px){.top{padding-top:64px}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.chip{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.theme{position:absolute;top:12px;right:max(5vw,16px);font:600 14px Barlow,Arial,sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.top{position:relative}
+.bar{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:6px;padding:4px 6px;margin:0 -6px}
+.bar:hover,.bar:focus-visible{background:rgba(255,255,255,.1)}
+.bar:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.fig1 b.loss{color:#ffb3b5}.fig1 b.gain{color:#b6f0cc}
+.badge.cd{color:var(--accent)}
+.tip{transition:box-shadow .2s ease,transform .2s ease}
+.tip:hover{box-shadow:0 6px 20px rgba(15,26,42,.10)}
+.tip.flash{box-shadow:0 0 0 3px var(--red)}
+.score{font-family:"Barlow Condensed",Arial,sans-serif;font-size:22px;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.trk i{transition:width .35s ease,left .35s ease}.tip:hover{transform:translateY(-1px)}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <button type="button" class="theme" id="theme" aria-label="Přepnout vzhled">Vzhled: auto</button>
+  <div class="wrap">
+    <div>
+      <h1>Sázková nota na víkend 27.–29. 11. a UFC 5. 12.</h1>
+      <p class="find" id="find"></p>
+      <label class="stake" for="stake">Vklad na tip <input id="stake" inputmode="numeric" value="1000"> Kč</label>
+      <div class="figs" id="figs"></div>
+    </div>
+    <section class="chart" aria-labelledby="ch-t">
+      <h2 id="ch-t">Kde je podle mě hodnota</h2>
+      <p>Value = můj odhad × kurz − 1. Vpravo od čáry hraješ s výhodou, vlevo s nevýhodou.</p>
+      <div id="bars"></div>
+    </section>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="tabrow"><nav class="tabs" id="tabs" aria-label="Části noty" style="padding:0"></nav><div class="tools"><button type="button" class="chip" id="f-open" aria-pressed="false">Skrýt vyhodnocené</button><button type="button" class="chip" id="f-val" aria-pressed="false">Jen kladná value</button></div></div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<section class="band rules" aria-labelledby="r-t">
+  <div class="wrap">
+    <h2 id="r-t">Jak s notou hrát a kdy tradovat</h2>
+    <div class="rg">
+      <div><h3>Kurz a min. kurz</h3><p>Chance Liga má kurzy Tipsportu (přes iSport.cz, 27. 11. večer). Premier League a UFC jsou průměr jiných sázkových kanceláří, Tipsport bývá o pár setin níž. Hokej na neděli ještě nebyl vypsán: doplň kurz do políčka, do té doby stránka počítá s min. kurzem. Pod min. kurzem tip vynech.</p></div>
+      <div><h3>Můj odhad a value</h3><p>Odhad je pravděpodobnost, že tip vyjde, podle formy, tabulek, absencí a modelů. Value nad nulou znamená, že kurz platí víc, než by měl. Chyba odhadu je klidně větší než ta výhoda, takže nic z toho není jistota.</p></div>
+      <div><h3>Trading 1: načasování</h3><p>Kde se kurz hýbe tvým směrem (Magomedov, Amosov, Arsenal podle zprávy o Rayovi), vsaď dřív. Když kurz do zápasu klesne pod ten tvůj, držíš lepší cenu než trh.</p></div>
+      <div><h3>Trading 2: cashout</h3><p>Cashout má v sobě marži sázkovky. Ber ho, když nabídka dosáhne aspoň 75 % možné výhry a zápas se ti zároveň kazí (červená karta, zranění, tlak soupeře, hra bez brankáře). Jinak nech dohrát.</p></div>
+      <div><h3>Trading 3: žádné dohánění</h3><p>Na prohrávající sázku nepřisazuj a ztrátu nedoháněj vyšším vkladem v dalším zápase. Vklad zůstává stejný.</p></div>
+      <div><h3>Trading 4: hokej</h3><p>Kurzy 1/0/2 platí na 60 minut, prodloužení a nájezdy se nepočítají. Kurzy se nejvíc hýbou po 2. třetině a tam dává cashout největší smysl.</p></div>
+      <div><h3>Bankroll</h3><p>13 tipů po 1000 Kč je 13 000 Kč. Čekám zhruba 6 až 8 výher ze 13 a i při kladné value končí běžný víkend v mínusu. Hraj jen z peněz, které můžeš ztratit. Tipsport má v účtu limity vkladů.</p></div>
+      <div><h3>Co jsem vynechal</h3><p>Slavia–Baník (kurz 1,27 odpovídá ~79 %, model 77 %), Teplice–Liberec, Hradec–Bohemians, Ml. Boleslav–Olomouc (kurzy sedí na odhady), Artis–Slovácko a páteční extraligu (už se hraje), ČB–Vítkovice, Hradec–Litvínov, Brno–Kladno (bez jasné hrany), Oktagon 99 v Dortmundu 5. 12. (karta zatím nepotvrzená) a NHL.</p></div>
+      <div><h3>Zdroje</h3><p>iSport.cz (kurzy Tipsportu a model Chance Ligy), ČTK / České noviny (statistiky extraligy a program 24. kola), Sky Sports (tabulka Premier League), náhledy a kurzy PL (Evening Standard, ESPN, rg.org, statz.ai, Never Manage Alone, Sportsgambler, Squawka), Sherdog / BoxingNews a Heavy (UFC).</p></div>
+      <div><h3>Upozornění</h3><p>Nejsem finanční poradce. Kurzy se mění, před každou sázkou je ověř na Tipsportu. Tvoje zápisy (kurzy, výsledky) se ukládají jen v tomhle prohlížeči.</p></div>
+    </div>
+    <div class="foot"><span>Stav k 29. 11. 2026 ráno. Forest–Chelsea 3:2 a United–Brentford 0:4, oba tipy prohrály.</span><button type="button" id="reset">Smazat moje zápisy</button></div>
+  </div>
+</section>
+
+<script>
+{
+const T=[
+{id:"c1",reg:"cz",grp:"Fotbal – Chance Liga",day:"Ne 29. 11.",time:"15:00",ko:"2026-11-29T15:00:00+01:00",match:"Zbrojovka Brno – Viktoria Plzeň",short:"Plzeň v Brně",tip:"Výhra Plzně (2)",odds:1.91,min:1.80,p:.58,why:"Plzeň má 2. nejlepší útok ligy (31 gólů), Zbrojovka dala jen 18 a inkasovala 23. Model iSportu dává Plzni 62 %, kurz 1,91 odpovídá jen asi 52 %, což je největší rozdíl celého kola. Já počítám opatrněji s 58 %.",trade:"Kurz je dobrý teď, vsaď hned. Vede-li Plzeň o 2 góly, není co řešit. Při 1:0 v závěru ber cashout jen při nabídce aspoň 80 % výhry.",src:"Tipsport přes iSport.cz (27. 11. večer)"},
+{id:"c2",reg:"cz",grp:"Fotbal – Chance Liga",day:"Ne 29. 11.",time:"15:00",ko:"2026-11-29T15:00:00+01:00",match:"Jablonec – Pardubice",short:"Jablonec doma",tip:"Výhra Jablonce (1)",odds:2.19,min:2.10,p:.47,why:"Jablonec je 8. (21 b.), Pardubice 11. (18 b.), skóre mají podobné (17:21 a 20:21). Model iSportu dává domácím 48 %, kurz 2,19 odpovídá asi 44 %, takže je tu mírná hodnota. Remíza je reálná (asi 27 %).",trade:"Chceš-li menší riziko, vsaď místo „1“ „Jablonec bez remízy“ (při remíze ti vrátí vklad), kurz bude kolem 1,5. Jinak bez tradingu, nech dohrát.",src:"Tipsport přes iSport.cz (27. 11. večer)"},
+{id:"c3",reg:"cz",grp:"Fotbal – Chance Liga",day:"Ne 29. 11.",time:"18:00",ko:"2026-11-29T18:00:00+01:00",match:"Zlín – Sparta",short:"Sparta ve Zlíně",tip:"Výhra Sparty (2)",odds:1.46,min:1.42,p:.69,why:"Zlín je poslední bez jediné výhry (0-3-12, skóre 11:28). Sparta je 4. se skóre 27:17. Model iSportu dává 67 %, já 69 %. Hodnota je malá, ale je to nejpravděpodobnější výhra mezi tipy.",trade:"Nevede-li Sparta v poločase, kurz na ni vyskočí. Nepřisazuj a nech dohrát. Cashout ber jen při červené kartě pro Spartu.",src:"Tipsport přes iSport.cz (27. 11. večer)"},
+{id:"h1",reg:"cz",grp:"Hokej – Tipsport extraliga",day:"Ne 29. 11.",time:"14:00",ko:"2026-11-29T14:00:00+01:00",match:"Mladá Boleslav – Třinec",short:"Třinec v Boleslavi",tip:"Výhra Třince v základní době (2)",odds:null,min:1.85,p:.54,why:"Třinec vede extraligu (53 b., skóre 87:53), Boleslav je 13. s nejhorší obranou ligy (73 obdržených gólů) a před pátkem prohrála 4× v řadě. Letošní vzájemný zápas vyhrál Třinec 3:0. Před vsazením zkontroluj páteční výsledky (Třinec–Pardubice, Litvínov–Boleslav).",trade:"Kurz platí na 60 minut. Vede-li Třinec o gól po 2. třetině, zvaž cashout při nabídce aspoň 75 % výhry, v závěru přijde hra bez brankáře.",src:"Kurz zatím nevypsán, doplň z Tipsportu"},
+{id:"h2",reg:"cz",grp:"Hokej – Tipsport extraliga",day:"Ne 29. 11.",time:"15:00",ko:"2026-11-29T15:00:00+01:00",match:"Liberec – Pardubice",short:"Liberec–Pardubice góly",tip:"Více než 5,5 gólu",odds:null,min:1.85,p:.55,why:"Zápasy Liberce mají průměr 5,7 gólu, Pardubic 6,3 (2. nejlepší útok ligy, 86 gólů). Letošní vzájemný zápas skončil 5:4 pro Liberec. Pardubice vyhrály 6 ze 7 posledních zápasů.",trade:"Over se v hokeji dobře tradeuje. Při 4 a více gólech po 2. třetině klidně ber cashout aspoň 75 % výhry. Při 1 až 2 gólech po 2. třetině nech běžet a nepřisazuj.",src:"Kurz zatím nevypsán, doplň z Tipsportu (hranice 5,5)"},
+{id:"h3",reg:"cz",grp:"Hokej – Tipsport extraliga",day:"Ne 29. 11.",time:"16:00",ko:"2026-11-29T16:00:00+01:00",match:"Sparta – Plzeň",short:"Sparta–Plzeň remíza",tip:"Remíza po 60 minutách (0), speciál",odds:null,min:3.90,p:.27,why:"Plzeň šla letos do prodloužení v 9 z 22 zápasů (8 výher, 1 prohra), to je 41 %. Průměr ligy je kolem 21 %. Plzeň vyhrála 7 z 8 posledních, Sparta je bez formy (3 porážky ze 4), letošní vzájemný zápas ale vyhrála 2:0. Kurz na remízu bývá v extralize 4,0 až 4,4.",trade:"Je-li po 2. třetině nerozhodně, kurz na remízu výrazně spadne a cashout nabídne zisk. Ber ho, je-li aspoň 1,8× vklad. Vede-li jeden tým o 2 góly, sázka je skoro ztracená, nepřisazuj.",src:"Kurz zatím nevypsán, doplň z Tipsportu"},
+{id:"h4",reg:"cz",grp:"Hokej – Tipsport extraliga",day:"Ne 29. 11.",time:"16:00",ko:"2026-11-29T16:00:00+01:00",match:"Karlovy Vary – Olomouc",short:"K. Vary doma",tip:"Výhra K. Varů (1)",odds:null,min:1.75,p:.59,why:"Olomouc je poslední (19 b., 44:70) a letos s Vary prohrála 0:5. Vary mají nejlepšího gólmana ligy Frodla (1,50 gólu na zápas, 94,7 %, 3 nuly). Riziko: Vary prohrály 6 z posledních 8 a Olomouc bodovala ve 4 z 5.",trade:"Vede-li Olomouc po 1. třetině, nepřisazuj. Vedou-li Vary o 2 góly po 2. třetině, nech běžet.",src:"Kurz zatím nevypsán, doplň z Tipsportu"},
+{id:"f1",reg:"svet",grp:"Fotbal – Premier League",day:"Pá 27. 11.",time:"21:00",ko:"2026-11-27T21:00:00+01:00",match:"Nottingham Forest – Chelsea",short:"Forest–Chelsea under",tip:"Méně než 2,5 gólu",odds:2.00,min:1.85,p:.54,why:"Chelsea Xabiho Alonsa chybí 7 hráčů základu včetně nejlepšího střelce João Pedra. Forest pod Glasnerem hraje zataženou 3-4-2-1 a doma nedávno porazil City 3:1. Modely čekají těsný zápas (1:0 nebo 2:1).",trade:"Při 0:0 v 60. minutě kurz na under výrazně klesne, cashout ber jen při nabídce aspoň 75 % výhry. Padne-li gól do 20. minuty, nech běžet. Při 2 gólech do poločasu je sázka skoro ztracená, nepřisazuj.",src:"Porovnávač kurzů (+102, tedy asi 2,02), na Tipsportu ověř",res:"prohra",score:"3:2"},
+{id:"f2",reg:"svet",grp:"Fotbal – Premier League",day:"So 28. 11.",time:"16:00",ko:"2026-11-28T16:00:00+01:00",match:"Manchester United – Brentford",short:"United–Brentford oba dají",tip:"Oba týmy dají gól: ano",odds:1.50,min:1.45,p:.66,why:"Oba týmy skórovaly ve všech 6 posledních vzájemných zápasech. United inkasovali v každém z 5 domácích ligových zápasů, Brentford je 6. s 20 vstřelenými góly a ve 4 z 5 jeho venkovních zápasů skórovaly oba týmy. Je to první domácí zápas Pochettina, United půjdou dopředu.",trade:"Jakmile padne 1:1, sázka je vyhraná. Při 1:0 po poločase nech běžet. Cashout zvaž jen při červené kartě pro tým, který ještě nedal gól.",src:"Porovnávače (1/2, tedy 1,50), na Tipsportu ověř",res:"prohra",score:"0:4"},
+{id:"f3",reg:"svet",grp:"Fotbal – Premier League",day:"Ne 29. 11.",time:"13:00",ko:"2026-11-29T13:00:00+01:00",match:"Everton – Liverpool",short:"Liverpool v derby",tip:"Výhra Liverpoolu (2)",odds:1.80,min:1.75,p:.57,why:"Liverpool (Iraola) vyhrál 3 poslední derby, minulé kolo porazil Man Utd 4:0 a venku patří k nejlepším v lize. Everton v pondělí prohrál 0:4 v Brentfordu a chybí mu Tarkowski (trest). Riziko: Liverpoolu chybí Ekitiké a Bradley, nejistí jsou Gakpo a Gravenberch, derby bývá vyhrocené.",trade:"Vede-li Liverpool o gól v poločase, ber cashout jen při nabídce aspoň 75 % výhry, derby mívá nervózní závěr. Při vedení o 2 góly nech běžet. Prohrává-li Liverpool, nepřisazuj.",src:"Průměr sázkovek 1,75–1,80, na Tipsportu ověř"},
+{id:"f4",reg:"svet",grp:"Fotbal – Premier League",day:"Ne 29. 11.",time:"17:30",ko:"2026-11-29T17:30:00+01:00",match:"Arsenal – Manchester City",short:"Arsenal doma",tip:"Výhra Arsenalu (1)",odds:1.97,min:1.95,p:.50,why:"Arsenal vede ligu o 6 bodů a doma vyhrál všech 5 ligových zápasů. City (Maresca) uhrálo v posledních 4 kolech jen bod, venku prohrálo 3× za sebou a chybí mu Semenyo. Proti: Arsenalu chybí Saka a Zubimendi, brankář Raya je nejistý a City dalo gól v 10 z 11 zápasů. Value je zhruba nulová.",trade:"Kurz se pohne podle zprávy o Rayovi: když bude hrát, spíš klesne, tak vsaď dřív. Vede-li Arsenal 1:0 po 70. minutě a cashout nabízí aspoň 75 % výhry, vezmi ho.",src:"Průměr sázkovek 1,95–2,04, na Tipsportu ověř"},
+{id:"m1",reg:"svet",grp:"MMA – UFC Fight Night Rijád",day:"So 5. 12.",time:"večer",ko:"2026-12-05T22:30:00+01:00",match:"Israel Adesanya – Shara Magomedov",short:"Magomedov",tip:"Výhra Magomedova",odds:2.30,min:2.10,p:.48,why:"Adesanyovi je 37 let a jde do zápasu po 4 porážkách v řadě (naposledy TKO od Pyfera v březnu). Magomedov (17-1) je mladší, výbušný úderník. Kurz na něj spadl z +180 na +130, sází na něj velké peníze.",trade:"Tady jde hlavně o načasování: vsaď co nejdřív, než kurz spadne dál. Klesne-li do zápasu pod 1,9, držíš lepší cenu než trh. Live nepřisazuj.",src:"Sherdog / BoxingNews (+130, tedy asi 2,30), na Tipsportu ověř"},
+{id:"m2",reg:"svet",grp:"MMA – UFC Fight Night Rijád",day:"So 5. 12.",time:"večer",ko:"2026-12-05T22:00:00+01:00",match:"Ian Machado Garry – Yaroslav Amosov",short:"Amosov",tip:"Výhra Amosova",odds:2.25,min:2.10,p:.46,why:"Amosov (jediná porážka v kariéře, bývalý šampion Bellatoru) vyhrál oba zápasy v UFC submisí (Magny, Álvarez). Garry jde do zápasu po prohraném titulovém souboji s Machačevem. Kurz na Garryho se zúžil z −185 na −145, trh se posouvá k Amosovovi.",trade:"Stejně jako u Magomedova: vsaď brzy, kurz může dál klesat. Dostane-li Amosov Garryho v 1. kole na zem, live kurz na něj spadne, nedosazuj.",src:"Sherdog / BoxingNews (+125, tedy 2,25), na Tipsportu ověř"}
+];
+const TABS=[{id:"cesko",name:"Česko",f:t=>t.reg==="cz"},{id:"svet",name:"Svět",f:t=>t.reg==="svet"},{id:"vse",name:"Vše",f:()=>true}];
+const GROUPS={cz:["Fotbal – Chance Liga","Hokej – Tipsport extraliga"],svet:["Fotbal – Premier League","MMA – UFC Fight Night Rijád"]};
+const RES=[["ceka","Čeká"],["vyhra","Výhra"],["prohra","Prohra"],["vraceno","Vráceno"],["cashout","Cashout"]];
+const KEY="sazkova-nota-2026-11";
+let st={stake:1000,odds:{},res:{},cash:{},tab:"cesko",theme:"auto",hideDone:false,onlyVal:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st=Object.assign(st,s)}catch(e){}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>st);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const num=s=>{const x=parseFloat(String(s==null?"":s).replace(/\s/g,"").replace(",","."));return isFinite(x)?x:null};
+const kc=n=>Math.round(n).toLocaleString("cs-CZ")+" Kč";
+const od=n=>n.toFixed(2).replace(".",",");
+const pc=n=>Math.round(n*100)+" %";
+const vf=v=>(v>=-0.0005?"+":"−")+(Math.round(Math.abs(v)*1000+1e-9)/10).toFixed(1).replace(".",",")+" %";
+const plural=n=>n===1?"tip":(n>=2&&n<=4?"tipy":"tipů");
+const userOdds=t=>{const x=num(st.odds[t.id]);return x&&x>1?x:null};
+const kOf=t=>userOdds(t)||t.odds||t.min;
+const stake=()=>{const x=num(st.stake);return x&&x>0?x:0};
+const resOf=t=>st.res[t.id]||t.res||"ceka";
+const paid=t=>{const r=resOf(t),k=kOf(t),s=stake();if(r==="vyhra")return s*k;if(r==="vraceno")return s;if(r==="prohra")return 0;if(r==="cashout"){const c=num(st.cash[t.id]);return c==null?null:c}return null};
+const tab=()=>TABS.find(x=>x.id===st.tab)||TABS[0];
+const card=t=>{const r=resOf(t),u=st.odds[t.id];const val=u!=null&&u!==""?esc(u):(t.odds?od(t.odds):"");
+return `<article class="tip s-${r}" id="t-${t.id}"><div class="stub"><span class="d">${esc(t.day)}</span><span class="h">${esc(t.time)}</span><span class="badge" id="b-${t.id}"></span></div>
+<div class="main"><div class="lg">${esc(t.grp)}</div><h3>${esc(t.match)}</h3><p class="pick">${esc(t.tip)}</p>
+<div class="tx"><p><b>Proč.</b> ${esc(t.why)}</p><p><b>Trading.</b> ${esc(t.trade)}</p></div><p class="src">Zdroj kurzu: ${esc(t.src)}</p></div>
+<div class="nums"><label class="f" for="k-${t.id}"><span>Kurz</span><input id="k-${t.id}" data-id="${t.id}" data-k="odds" inputmode="decimal" placeholder="doplň" value="${val}"></label>
+<div class="f"><span>Min. kurz</span><b>${od(t.min)}</b></div><div class="f"><span>Můj odhad</span><b>${pc(t.p)}</b></div><div class="f"><span>Value</span><b id="v-${t.id}"></b></div>
+<div class="f wide"><span>Možná výhra</span><b id="w-${t.id}"></b><small id="n-${t.id}"></small></div>
+<label class="f wide" for="r-${t.id}"><span>Výsledek</span><select id="r-${t.id}" data-id="${t.id}" data-k="res">${RES.map(([v,l])=>`<option value="${v}"${v===r?" selected":""}>${l}</option>`).join("")}</select></label>
+<label class="f wide" for="c-${t.id}" id="cw-${t.id}"${r==="cashout"?"":" hidden"}><span>Vyplacený cashout (Kč)</span><input id="c-${t.id}" data-id="${t.id}" data-k="cash" inputmode="decimal" value="${esc(st.cash[t.id]||"")}"></label></div></article>`};
+const group=(g,items)=>items.length?`<h2 class="grp">${esc(g)} <span>${items.length} ${plural(items.length)}</span></h2>`+items.map(card).join(""):"";
+const byTime=(a,b)=>a.ko.localeCompare(b.ko);
+const shown=t=>!(st.hideDone&&resOf(t)!=="ceka")&&!(st.onlyVal&&t.p*kOf(t)-1<0.005);
+const region=reg=>GROUPS[reg].map(g=>group(g,T.filter(t=>t.reg===reg&&t.grp===g&&shown(t)).sort(byTime))).join("");
+const renderList=()=>{const id=tab().id;let h="";
+if(id==="cesko")h=region("cz");else if(id==="svet")h=region("svet");else h=`<h2 class="reg">Česko</h2>`+region("cz")+`<h2 class="reg">Svět</h2>`+region("svet");
+$("list").innerHTML=h||'<p class="grp" style="font-size:18px">Filtrům neodpovídá žádný tip.</p>';T.forEach(t=>{if($("t-"+t.id))updCard(t)})};
+const renderTabs=()=>{$("tabs").innerHTML=TABS.map(x=>{const n=T.filter(x.f).length;return `<button type="button" data-tab="${x.id}" aria-pressed="${x.id===tab().id}">${x.name}<span>${n} ${plural(n)}</span></button>`}).join("")};
+const updCard=t=>{const k=kOf(t),v=t.p*k-1,el=$("t-"+t.id);if(!el)return;
+const vb=$("v-"+t.id);vb.textContent=vf(v);vb.className=v>=0.005?"pos":"neg";
+$("w-"+t.id).textContent=kc(stake()*k);
+const n=$("n-"+t.id),u=userOdds(t);
+if(u&&u<t.min){n.textContent="Pod min. kurzem, tip vynech.";n.className="warn"}else if(!u&&!t.odds){n.textContent="Počítám s min. kurzem, dokud ho nedoplníš.";n.className=""}else{n.textContent="";n.className=""}
+const r=resOf(t);el.className="tip s-"+r;$("cw-"+t.id).hidden=r!=="cashout";
+const b=$("b-"+t.id),now=Date.now(),ko=Date.parse(t.ko);
+const left=ko-now;b.className="badge";
+if(t.score){b.innerHTML='Skončilo <span class="score">'+esc(t.score)+"</span>"}else if(r!=="ceka")b.textContent="";else if(left<=0)b.textContent="Začalo, vyplň výsledek";else{b.className="badge cd";b.textContent="Za "+cd(left)}};
+const cd=ms=>{const m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?d+" d "+h+" h":h?h+" h "+m%60+" min":m+" min"};
+const summary=()=>{const L=T.filter(tab().f),s=stake();
+let max=0,exp=0,pd=0,pr=0,done=0;L.forEach(t=>{const k=kOf(t);max+=s*k;exp+=t.p*k*s;const p=paid(t);if(p!=null){pd+=p;pr+=p-s;done++}});
+const all=L.length*s,ev=all?exp/all-1:0,lbl=tab().id==="vse"?"celkem":tab().name;
+$("figs").innerHTML=[["Vsazeno ("+lbl+")",kc(all),L.length+" "+plural(L.length)],["Max. výhra",kc(max),"když vyjde všechno"],["Očekávaná návratnost",kc(exp),vf(ev)+" podle mých odhadů"],["Zisk / ztráta",(done?(pr>=0?"+":"−")+kc(Math.abs(pr)):"0 Kč"),"vyhodnoceno "+done+" z "+L.length+", vyplaceno "+kc(pd)]].map(([a,b,c],i)=>`<div class="fig1"><span>${esc(a)}</span><b class="${i===3&&done?(pr<0?"loss":"gain"):""}">${esc(b)}</b><small>${esc(c)}</small></div>`).join("");
+const S=L.map(t=>({t,v:t.p*kOf(t)-1})).sort((a,b)=>b.v-a.v),m=Math.max(.12,...S.map(x=>Math.abs(x.v)));
+$("bars").innerHTML=S.map((x,i)=>{const w=Math.abs(x.v)/m*50;const pos=x.v>=0;const cls=pos?(i===0&&x.v>.03?"best":""):"neg";
+return `<button type="button" class="bar" data-go="${x.t.id}" title="Ukázat tip: ${esc(x.t.match)}"><span class="lb">${esc(x.t.short)}</span><span class="trk"><i class="${cls}" style="left:${pos?50:50-w}%;width:${Math.max(w,.6)}%"></i></span><span class="vl">${vf(x.v)}</span></button>`}).join("");
+const top=S.filter(x=>x.v>.05&&resOf(x.t)==="ceka").slice(0,3),rest=S.filter(x=>!top.includes(x));
+const rng=rest.length?" Ostatní mají value od "+vf(Math.min(...rest.map(x=>x.v)))+" do "+vf(Math.max(...rest.map(x=>x.v)))+", ty hraj jen nad min. kurzem.":"";
+const tl=top.map(x=>"<b>"+esc(x.t.short)+"</b> ("+vf(x.v)+")"),tj=tl.length>1?tl.slice(0,-1).join(", ")+" a "+tl[tl.length-1]:tl[0];
+$("find").innerHTML=top.length?"Nejvíc hodnoty vidím u tipů "+tj+"."+rng:"V téhle části nemá žádný tip výraznou hodnotu, hraj jen nad min. kurzem."};
+const setTab=id=>{if(!TABS.some(x=>x.id===id))id="cesko";st.tab=id;save();renderTabs();renderList();summary()};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;const id=b.dataset.tab;if(location.hash!=="#"+id){try{history.replaceState(null,"","#"+id)}catch(x){}}setTab(id)});
+window.addEventListener("hashchange",()=>setTab(location.hash.slice(1)));
+$("list").addEventListener("input",e=>{const el=e.target,id=el.dataset.id,k=el.dataset.k;if(!id||!k)return;const t=T.find(x=>x.id===id);if(!t)return;
+if(k==="odds")st.odds[id]=el.value.trim();else if(k==="res")st.res[id]=el.value;else if(k==="cash")st.cash[id]=el.value.trim();
+save();updCard(t);summary()});
+$("stake").value=st.stake;
+$("stake").addEventListener("input",e=>{st.stake=e.target.value.trim();save();T.forEach(updCard);summary()});
+let armed=false;const rb=$("reset");
+rb.addEventListener("click",()=>{if(!armed){armed=true;rb.textContent="Opravdu smazat? Klikni znovu";setTimeout(()=>{armed=false;rb.textContent="Smazat moje zápisy"},4000);return}
+armed=false;st={stake:1000,odds:{},res:{},cash:{},tab:st.tab,theme:st.theme,hideDone:false,onlyVal:false};syncChips();save();$("stake").value=1000;rb.textContent="Smazáno";renderList();summary();setTimeout(()=>{rb.textContent="Smazat moje zápisy"},2000)});
+$("bars").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const id=b.dataset.go;
+if(!$("t-"+id)){st.hideDone=false;st.onlyVal=false;syncChips();renderList()}
+const el=$("t-"+id);if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600);const k=$("k-"+id);if(k)k.focus({preventScroll:true})});
+const syncChips=()=>{$("f-open").setAttribute("aria-pressed",!!st.hideDone);$("f-val").setAttribute("aria-pressed",!!st.onlyVal)};
+$("f-open").addEventListener("click",()=>{st.hideDone=!st.hideDone;save();syncChips();renderList()});
+$("f-val").addEventListener("click",()=>{st.onlyVal=!st.onlyVal;save();syncChips();renderList()});
+const THEMES={auto:"auto",light:"světlý",dark:"tmavý"};
+const applyTheme=()=>{const th=THEMES[st.theme]?st.theme:"auto";if(th==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=th;$("theme").textContent="Vzhled: "+THEMES[th]};
+$("theme").addEventListener("click",()=>{const o=Object.keys(THEMES);st.theme=o[(o.indexOf(st.theme)+1)%o.length];save();applyTheme()});
+setInterval(()=>T.forEach(updCard),30000);
+const start=d=>{applyTheme();syncChips();if(d&&typeof d==="object"&&d.odds)st=Object.assign(st,d);$("stake").value=st.stake;const h=location.hash.slice(1);setTab(TABS.some(x=>x.id===h)?h:st.tab)};
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+}
+</script>
+</body>
+</html>
