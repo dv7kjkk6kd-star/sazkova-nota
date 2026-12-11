@@ -1,6 +1,7 @@
 # Sázková nota
 
-Statická stránka bez buildu. `index.html` je jen vzhled a výpočty, všechna data (tipy, kurzy, výsledky) jsou v `data.json`.
+Statický web bez buildu, víc stránek: `index.html` (rozcestník), `tipy/`, `hodnota/`, `simulace/`, `vysledky/`, `pravidla/`, `404.html`. Sdílené `style.css` a `app.js` v kořeni. Všechny stránky čtou jediný `data.json` v kořeni, všechna data (tipy, kurzy, výsledky) jsou jen tam.
+HTML stránky generuje `python3 tools/stranky.py`: obsah stránek uprav tam a skript spusť znovu. Denní aktualizace mění jen `data.json`, stránky nepotřebuje.
 Stránka si `data.json` načítá bez cache při otevření, každých 5 minut a při návratu na kartu, takže stačí upravit `data.json` a pushnout.
 
 Aktualizace dat:

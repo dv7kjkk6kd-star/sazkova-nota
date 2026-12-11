@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="cs" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lístky · Sázková nota</title>
+<meta name="description" content="Tipy na víkend s kurzem, odhadem a odpočtem do výkopu.">
+<meta name="theme-color" content="#0b1f4a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lístky · Sázková nota">
+<meta property="og:description" content="Tipy na víkend s kurzem, odhadem a odpočtem do výkopu.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/sazkova-nota/tipy/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/sazkova-nota/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&/Transition/.test(r.message||""))e.preventDefault()});addEventListener("pagereveal",function(e){var v=e.viewTransition;v&&[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=tanker@400&f[]=satoshi@400,500,700,900&f[]=jet-brains-mono@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="tipy">
+<div id="prog" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="../" aria-label="Sázková nota, rozcestník"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ff3d"/><path d="M7 9h18v14H7z" fill="#0b1f4a"/><path d="M7 16h18" stroke="#c6ff3d" stroke-width="1.6" stroke-dasharray="2 2"/><circle cx="16" cy="12.5" r="2" fill="#c6ff3d"/><path d="M12 19.5l3 1.5 5-3" stroke="#c6ff3d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>Sázková nota</span></a>
+  <nav id="nav" aria-label="Stránky"><a href="../tipy/" aria-current="page">Lístky</a><a href="../hodnota/">Hodnota</a><a href="../simulace/">Simulace</a><a href="../vysledky/">Výsledky</a><a href="../pravidla/">Pravidla</a></nav>
+  <span class="live"><i class="dot js-live"></i><span class="js-wk">Načítám…</span></span>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+</div></header>
+
+<main>
+<header class="phead"><div class="wrap">
+  <h1 class="split"><span class="n">1.</span> Lístky</h1>
+  <div class="kicker">Kurz · odhad · value · trading</div><div class="kbar"></div>
+  <p class="lead">Kurz si přepiš podle Tipsportu a výsledek vyber. Value se přepočítá hned. Když vybereš výhru, vysypou se mince.</p>
+
+  <div class="cdwrap"><p class="cdlabel" id="cdlabel">Hledám nejbližší výkop…</p><div class="cd" id="cd" role="timer" aria-live="off"><div class="u"><b id="cd-d">00</b><small>dny</small></div><div class="u"><b id="cd-h">00</b><small>hodiny</small></div><div class="u"><b id="cd-m">00</b><small>minuty</small></div><div class="u"><b id="cd-s">00</b><small>sekundy</small></div></div></div>
+</div></header>
+<section class="scene light"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><label class="stake" for="stake">Vklad na tip <input id="stake" inputmode="numeric" value="1000"> Kč</label><p class="fresh" id="fresh" style="margin:0"></p></div>
+  <div class="tiles" id="figs" style="margin-top:18px" aria-live="polite"></div>
+  <div class="tabrow"><nav class="tabs" id="tabs" aria-label="Víkendy"></nav>
+    <div class="tools"><button type="button" class="pill" id="f-open" aria-pressed="false">Skrýt vyhodnocené</button><button type="button" class="pill" id="f-val" aria-pressed="false">Jen kladná value</button></div></div>
+  <div id="list"><p class="empty">Načítám tipy…</p></div>
+</div></section>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../hodnota/" data-key="next"><small>Další: 02 / 05</small><b>Hodnota</b><p>Kde mají tipy value a kalkulačka férového kurzu.</p><span class="arrow" aria-hidden="true">→</span></a>
+  <nav class="pager" aria-label="Stránky"><a href="../" data-key="prev" aria-label="Předchozí: Rozcestník">←</a><span><b>01</b> / 05 · Lístky · listuj klávesami <kbd>←</kbd> <kbd>→</kbd></span><a href="../hodnota/" aria-label="Další: Hodnota">→</a></nav>
+</div></section>
+
+</main>
+<footer><div class="wrap foot"><p>Nejsem finanční poradce a tohle není oficiální stránka Tipsportu ani žádné sázkové kanceláře. Kurzy se mění, před sázkou je ověř. Sázení je jen pro lidi od 18 let. Tvoje zápisy (kurzy, výsledky, vklad) zůstávají jen v tomhle prohlížeči.</p><button type="button" class="pill" id="reset">Smazat moje zápisy</button></div>
+<span class="wordmark" aria-hidden="true">SÁZKOVÁ NOTA</span></footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="cs" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulace · Sázková nota</title>
+<meta name="description" content="Zahraj si 1 000 víkendů a celou sezónu.">
+<meta name="theme-color" content="#0b1f4a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulace · Sázková nota">
+<meta property="og:description" content="Zahraj si 1 000 víkendů a celou sezónu.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/sazkova-nota/simulace/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/sazkova-nota/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&/Transition/.test(r.message||""))e.preventDefault()});addEventListener("pagereveal",function(e){var v=e.viewTransition;v&&[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=tanker@400&f[]=satoshi@400,500,700,900&f[]=jet-brains-mono@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="simulace">
+<div id="prog" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="../" aria-label="Sázková nota, rozcestník"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ff3d"/><path d="M7 9h18v14H7z" fill="#0b1f4a"/><path d="M7 16h18" stroke="#c6ff3d" stroke-width="1.6" stroke-dasharray="2 2"/><circle cx="16" cy="12.5" r="2" fill="#c6ff3d"/><path d="M12 19.5l3 1.5 5-3" stroke="#c6ff3d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>Sázková nota</span></a>
+  <nav id="nav" aria-label="Stránky"><a href="../tipy/">Lístky</a><a href="../hodnota/">Hodnota</a><a href="../simulace/" aria-current="page">Simulace</a><a href="../vysledky/">Výsledky</a><a href="../pravidla/">Pravidla</a></nav>
+  <span class="live"><i class="dot js-live"></i><span class="js-wk">Načítám…</span></span>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+</div></header>
+
+<main>
+<header class="phead"><div class="wrap">
+  <h1 class="split"><span class="n">3.</span> Simulace</h1>
+  <div class="kicker">1 000 víkendů · celá sezóna</div><div class="kbar"></div>
+  <p class="lead">Simulace vezme tipy aktuálního víkendu s kurzem, vkladem a mým odhadem a odehraje je tisíckrát. Uvidíš, jak často i kladná value skončí v mínusu.</p>
+
+</div></header>
+<section class="scene"><div class="wrap">
+  <div class="toy">
+    <div class="reveal">
+      <label for="bias">Můj odhad je přehnaný o <span id="biasv">0</span> procentních bodů</label>
+      <input type="range" id="bias" min="0" max="10" step="1" value="0">
+      <label class="chk"><input type="checkbox" id="sonly"> Hrát jen tipy s kladnou value</label>
+      <button type="button" class="btn pri mag" id="sim">Odehrát 1 000 víkendů</button>
+      <p style="margin:22px 0 0;color:var(--muted)">V plusu skončíš v</p><div class="big" id="simbig" aria-live="polite">–</div><p style="margin:0;color:var(--muted)">víkendů. <span id="simnote"></span></p>
+    </div>
+    <div><div class="plinth"><canvas id="plinth" role="img" aria-label="Histogram výsledků 1 000 simulovaných víkendů, mince padají do sloupků"></canvas></div>
+      <div class="kv"><div><span>Průměr</span><b id="sav">–</b></div><div><span>Medián</span><b id="smed">–</b></div><div><span>Nejhorších 5 %</span><b id="sp5">–</b></div></div></div>
+  </div>
+  <h2 style="font-size:clamp(44px,6vw,80px);margin-top:clamp(48px,7vw,90px)" class="reveal">Celá sezóna</h2>
+  <div class="panel">
+    <div class="ctrl card"><span class="lab">Počet víkendů</span><div class="seg" id="seas" role="group" aria-label="Počet víkendů"><button type="button" data-h="10" aria-pressed="false">10</button><button type="button" data-h="20" aria-pressed="true">20</button><button type="button" data-h="40" aria-pressed="false">40</button></div>
+      <p style="margin:0;color:var(--muted)">Každý víkend stejné tipy, stejný vklad. 400 sezón.</p>
+      <div class="kv" style="grid-template-columns:minmax(0,1fr)"><div><span>Medián na konci</span><b id="sfin">–</b></div><div><span>Horších 5 % na konci</span><b id="slow">–</b></div><div><span>Sezón v mínusu</span><b id="sneg">–</b></div></div></div>
+    <div><div class="chart" id="chartbox"><svg id="chart" role="img" aria-label="Graf vývoje bilance během sezóny: medián a horších 5 procent"></svg><div class="tip-pop" id="pop"></div></div>
+      <div class="legend"><span><i style="background:#c6ff3d"></i>medián</span><span><i style="background:#ff8a8f"></i>horších 5 % sezón</span><span><i style="background:rgba(47,107,255,.5)"></i>pásmo 5–95 %</span></div></div>
+  </div>
+</div></section>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../vysledky/" data-key="next"><small>Další: 04 / 05</small><b>Výsledky</b><p>Bilance, úspěšnost a všechny vyhodnocené tipy.</p><span class="arrow" aria-hidden="true">→</span></a>
+  <nav class="pager" aria-label="Stránky"><a href="../hodnota/" data-key="prev" aria-label="Předchozí: Hodnota">←</a><span><b>03</b> / 05 · Simulace · listuj klávesami <kbd>←</kbd> <kbd>→</kbd></span><a href="../vysledky/" aria-label="Další: Výsledky">→</a></nav>
+</div></section>
+
+</main>
+<footer><div class="wrap foot"><p>Nejsem finanční poradce a tohle není oficiální stránka Tipsportu ani žádné sázkové kanceláře. Kurzy se mění, před sázkou je ověř. Sázení je jen pro lidi od 18 let. Tvoje zápisy (kurzy, výsledky, vklad) zůstávají jen v tomhle prohlížeči.</p><button type="button" class="pill" id="reset">Smazat moje zápisy</button></div>
+<span class="wordmark" aria-hidden="true">SÁZKOVÁ NOTA</span></footer>
+<script src="../app.js"></script>
+</body>
+</html>
