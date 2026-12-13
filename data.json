@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-11T10:30:00+01:00",
-  "note": "Víkend 5.–6. 12. skončil −450 Kč při vkladu 1000 Kč na tip (Manchester United–Coventry a Pardubice vyšly, Liberec a Amosov ne, Magomedov se vracel). Nově 6 tipů na víkend 12.–13. 12.: tři z Chance Ligy a tři z Premier League, extraliga ten víkend nehraje a v UFC 335 jsem hodnotu nenašel.",
+  "updated": "2026-12-13T09:30:00+01:00",
+  "note": "Víkend 5.–6. 12. skončil −450 Kč při vkladu 1000 Kč na tip. Ze soboty 12. 12. vyšly Baník v Brně (4:1) a Brentford ve Fulhamu (2:0), zbylé tři tipy ne, zatím +220 Kč; v neděli zbývá Jablonec–Bohemians.",
   "weeks": [
     {
       "id": "2026-12-12",
@@ -31,7 +31,9 @@
       "p": 0.39,
       "why": "Model iSportu dává Baníku 41 %, kurz 2,71 odpovídá asi 37 %. Oba týmy jsou dole: Artis 13. (16 b., skóre 22:33), Baník 14. (14 b., 14:32) a prohrál čtyřikrát v řadě. Hodnota je malá a stojí jen na modelu, sázej menší vklad.",
       "trade": "Kurz pod 2,60 už nebrat. Vede-li Baník o gól po 70. minutě, cashout zhruba od 75 % výhry je rozumný, Artis doma tlačí do konce.",
-      "src": "Tipsport přes iSport.cz (11. 12. 2026), model iSportu; tabulka fcviktoria.cz"
+      "src": "Tipsport přes iSport.cz (11. 12. 2026), model iSportu; tabulka fcviktoria.cz",
+      "score": "1:4",
+      "res": "vyhra"
     },
     {
       "id": "c6",
@@ -48,7 +50,9 @@
       "p": 0.53,
       "why": "Model iSportu dává Hradci 54 %, kurz 1,95 odpovídá 51 %. Hradec v 17. kole porazil Baník, Zbrojovka dala za 17 kol jen 18 gólů (nejméně z horní poloviny) a minule uhrála 0:0 v Liberci. Tabulkově jsou blízko: Brno 10. (23 b.), Hradec 11. (21 b.).",
       "trade": "Při 1:0 po 75. minutě cashout jen od 80 % výhry. Prohrává-li Hradec, nepřisazuj.",
-      "src": "Tipsport přes iSport.cz (11. 12. 2026), model iSportu; tabulka fcviktoria.cz"
+      "src": "Tipsport přes iSport.cz (11. 12. 2026), model iSportu; tabulka fcviktoria.cz",
+      "score": "1:2",
+      "res": "prohra"
     },
     {
       "id": "c7",
@@ -82,7 +86,9 @@
       "p": 0.44,
       "why": "Kurz 2,51 odpovídá asi 40 %, jeden predikční model dává Brentfordu dokonce 58 %, já počítám opatrně se 44 %. Brentford v minulém kole remizoval s Manchesterem City, Fulham remizoval s Evertonem.",
       "trade": "Kurz pod 2,30 nebrat. Vede-li Brentford o gól v poločase, nech běžet, cashout až po 75. minutě od 80 % výhry.",
-      "src": "Kurzy bets.co.za (8. 12. 2026, sázková kancelář neuvedena), na Tipsportu ověř. Model: výsledky vyhledávání predikčních webů (11. 12.)."
+      "src": "Kurzy bets.co.za (8. 12. 2026, sázková kancelář neuvedena), na Tipsportu ověř. Model: výsledky vyhledávání predikčních webů (11. 12.).",
+      "score": "0:2",
+      "res": "vyhra"
     },
     {
       "id": "f7",
@@ -99,7 +105,9 @@
       "p": 0.26,
       "why": "Kurz 4,29 odpovídá 23 %, modely dávají Leedsu 24 až 27 %. Leeds vyhrál 4 z posledních 5 zápasů, je pátý a měl týden volna, Liverpool minule prohrál 0:3 na Chelsea. Outsider, vsaď menší vklad.",
       "trade": "Při vedení Leedsu o gól po 60. minutě ber cashout od 60 % výhry, Liverpool doma v závěru tlačí.",
-      "src": "Kurzy bets.co.za (8. 12. 2026, sázková kancelář neuvedena), na Tipsportu ověř. Forma: bets.co.za, predikce přes vyhledávání (Flashscore, modely)."
+      "src": "Kurzy bets.co.za (8. 12. 2026, sázková kancelář neuvedena), na Tipsportu ověř. Forma: bets.co.za, predikce přes vyhledávání (Flashscore, modely).",
+      "score": "0:0",
+      "res": "prohra"
     },
     {
       "id": "f8",
@@ -116,7 +124,9 @@
       "p": 0.21,
       "why": "Kurz 1,52 na City odpovídá 66 %, modely jí ale dávají jen 53 až 60 % a Chelsea 20 až 23 %. Chelsea minule porazila Liverpool 3:0, City jen remizovala v Brentfordu. Hodně riskantní tip, vklad nejvýš čtvrtinový.",
       "trade": "Bez přisazování. Vede-li Chelsea v poločase, cashout od 50 % výhry je u kurzu 5,5 v pořádku.",
-      "src": "Kurzy bets.co.za (8. 12. 2026, sázková kancelář neuvedena), na Tipsportu ověř. Modely: výsledky vyhledávání (11. 12.)."
+      "src": "Kurzy bets.co.za (8. 12. 2026, sázková kancelář neuvedena), na Tipsportu ověř. Modely: výsledky vyhledávání (11. 12.).",
+      "score": "3:3",
+      "res": "prohra"
     },
     {
       "id": "c4",
