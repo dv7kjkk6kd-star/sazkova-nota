@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13T09:30:00+01:00",
-  "note": "Víkend 5.–6. 12. skončil −450 Kč při vkladu 1000 Kč na tip. Ze soboty 12. 12. vyšly Baník v Brně (4:1) a Brentford ve Fulhamu (2:0), zbylé tři tipy ne, zatím +220 Kč; v neděli zbývá Jablonec–Bohemians.",
+  "updated": "2026-12-14T09:30:00+01:00",
+  "note": "Víkend 12.–13. 12. skončil +220 Kč při vkladu 1000 Kč na tip: vyšly Baník v Brně a Brentford ve Fulhamu, Jablonec–Bohemians byl kvůli nezpůsobilému hřišti odložen, takže se vklad vrací. Nové tipy přibudou ve čtvrtek nebo v pátek.",
   "weeks": [
     {
       "id": "2026-12-12",
@@ -69,7 +69,8 @@
       "p": 0.28,
       "why": "Model iSportu dává Bohemians 28 %, kurz 3,75 odpovídá asi 27 %. Bohemians mají lepší skóre (22:19) než Jablonec (20:22), v tabulce je dělí jen bod (Jablonec 7. s 27 b., Bohemians 8. s 26 b.). Outsider s malou hodnotou, vklad spíš poloviční.",
       "trade": "Bez přisazování. Vedou-li Bohemians po 60. minutě, cashout od 60 % výhry je u kurzu 3,75 rozumný.",
-      "src": "Tipsport přes iSport.cz (11. 12. 2026), model iSportu; tabulka fcviktoria.cz"
+      "src": "Tipsport přes iSport.cz (11. 12. 2026), model iSportu; tabulka fcviktoria.cz",
+      "res": "vraceno"
     },
     {
       "id": "f6",
